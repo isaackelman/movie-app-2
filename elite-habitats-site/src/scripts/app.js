@@ -181,9 +181,9 @@ async function initHero() {
       media.style.clipPath = '';
     }, 3.2);
   // Text is simply there the moment the logo has opened onto the photo.
-  tl.set(scrim, { autoAlpha: 1 }, 2.25)
-    .set(split.lines, { yPercent: 0 }, 2.25)
-    .set([aside, header], { autoAlpha: 1 }, 2.25)
+  tl.to(scrim, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 2.1)
+    .to(split.lines, { yPercent: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 2.15)
+    .to([aside, header], { autoAlpha: 1, duration: 0.7, ease: 'power1.out' }, 2.25)
     .add(() => {
       // Every 20 seconds the next photo slides in slowly from the side.
       const show = makeHeroSlide(imgs);
