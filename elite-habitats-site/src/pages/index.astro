@@ -7,9 +7,8 @@ import { articleBySlug, groups } from '../data/articles.js';
 
 const heroImages = [
   { id: photos.heroField, alt: 'A dark-clad cabin standing in a pale field at the edge of a forest' },
+  { id: '/photos/tiny-home-3x6.jpg', alt: 'The Tiny Home 3×6' },
 ];
-// Scrolling down the hero wipes up to this photo.
-const heroNext = { id: '/photos/tiny-home-3x6.jpg', alt: 'The Tiny Home 3×6' };
 
 // 2f. "What could you make room for?" Each line opens to a short description
 // and a link to the design that suits it. DRAFT copy and image choices:
@@ -146,7 +145,6 @@ const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].
           />
         ))
       }
-      <img class="hero__next" src={img(heroNext.id, 2200)} alt={heroNext.alt} />
     </div>
     <div class="hero__scrim"></div>
     <div class="hero__content on-dark">

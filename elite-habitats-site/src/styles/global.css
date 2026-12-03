@@ -1,23 +1,23 @@
 /* Elite Habitats — design tokens and global styles */
 
-/* One typeface, as in the logo: Agrandir. Grand Light for headings,
-   Regular and Bold for everything else. */
+/* One typeface, as in the logo: Agrandir. Grand Light for headings and
+   display lines, Wide Light for everything else. Each file covers every
+   weight, so the browser never swaps in a fake bold or another font. */
 @font-face {
-  font-family: 'Agrandir';
-  src: url('/fonts/agrandir-regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Agrandir Grand';
+  src: url('/fonts/agrandir-grand-light.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
   font-family: 'Agrandir';
-  src: url('/fonts/agrandir-bold.woff2') format('woff2');
-  font-weight: 700;
+  src: url('/fonts/agrandir-wide-light.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
-
 
 :root {
   --paper: #f4f2ee;
@@ -29,7 +29,7 @@
   --teal: #284c56;
   --accent: #ff914d;
 
-  --display: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Agrandir Grand', 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
   --grand: var(--display);
   --text: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
 
@@ -691,23 +691,15 @@ figcaption,
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1.6s ease;
 }
 
 .hero__media img.is-active {
   opacity: 1;
 }
 
-html.gl-on .hero:not(.no-gl) .hero__media img:not(.hero__next),
-html.gl-hero .hero:not(.no-gl) .hero__media img:not(.hero__next) {
+html.gl-on .hero:not(.no-gl) .hero__media img,
+html.gl-hero .hero:not(.no-gl) .hero__media img {
   opacity: 0 !important;
-}
-
-.hero__media img.hero__next {
-  opacity: 1;
-  z-index: 1;
-  transition: none;
-  clip-path: inset(100% 0% 0% 0%);
 }
 
 .hero__scrim {
@@ -1129,7 +1121,7 @@ body.is-loading .site-header {
   position: absolute;
   inset: 0;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 1s var(--ease);
+  transition: clip-path 2.2s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .made__view img.is-active {

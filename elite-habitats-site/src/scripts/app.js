@@ -147,7 +147,7 @@ async function initHero() {
   const hero = $('[data-hero]');
   if (!hero) return;
   const media = $('.hero__media', hero);
-  const imgs = $$('img:not(.hero__next)', media);
+  const imgs = $$('img', media);
   const scrim = $('.hero__scrim', hero);
   const h1 = $('h1', hero);
   const aside = $('.hero__aside', hero);
@@ -189,24 +189,57 @@ async function initHero() {
     .to(split.lines, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09 }, '-=1')
     .to([aside, header], { autoAlpha: 1, duration: 1.1, ease: 'power2.out', stagger: 0.1 }, '-=0.9')
     .add(() => {
-      // The opening reveal is drawn in WebGL; from here on the hero is the plain
-      // photo, which stays put whatever the browser does to WebGL.
+      // The opening reveal is drawn in WebGL; from here on the hero is plain
+      // photos, which stay put whatever the browser does to WebGL.
       if (glHero) {
         glHero.stop();
         hero.classList.add('no-gl');
-        }
+      }
+      // Every 8 seconds the next photo slides in slowly from the side.
+      const show = makeHeroSlide(imgs);
+      setInterval(show, 8000);
     });
 
-  // The first photo stays. Scrolling holds the hero and wipes up to the next photo.
-  const next = $('.hero__next', hero);
-  const st = { trigger: hero, start: 'top top', end: '+=100%', pin: true, scrub: true };
-  const wipe = gsap.timeline({ scrollTrigger: st });
-  if (next) {
-    wipe
-      .fromTo(next, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, ease: 'none' }, 0)
-      .fromTo(imgs[0], { yPercent: 0 }, { yPercent: -12, ease: 'none' }, 0);
-  }
-  wipe.fromTo($('.hero__content', hero), { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: 0, ease: 'none', duration: 0.6 }, 0);
+  gsap.to($('.hero__content', hero), {
+    yPercent: -22,
+    ease: 'none',
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+  });
+  gsap.to(media, {
+    yPercent: 14,
+    ease: 'none',
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+  });
+}
+
+function makeHeroSlide(imgs) {
+  let i = 0;
+  let busy = false;
+  return () => {
+    if (busy || imgs.length < 2) return;
+    busy = true;
+    const cur = imgs[i];
+    i = (i + 1) % imgs.length;
+    const next = imgs[i];
+    imgs.forEach((im) => (im.style.zIndex = im === cur ? 1 : 0));
+    next.style.zIndex = 2;
+    next.classList.add('is-active');
+    gsap.fromTo(
+      next,
+      { clipPath: 'inset(0% 0% 0% 100%)', scale: 1.06 },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        scale: 1,
+        duration: 3,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          cur.classList.remove('is-active');
+          busy = false;
+        },
+      }
+    );
+    gsap.to(cur, { xPercent: -8, duration: 3, ease: 'power2.inOut', onComplete: () => gsap.set(cur, { xPercent: 0 }) });
+  };
 }
 
 /* Frames: sliding-door reveal and parallax, in the shader where one exists */
