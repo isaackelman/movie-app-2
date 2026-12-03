@@ -913,43 +913,72 @@ body.is-loading .site-header {
   cursor: pointer;
 }
 
-/* Door handle (orange handle on its round rose, as on the buttons):
-   the handle turns down when the line opens */
+/* Door handle, exactly as on the buttons: orange handle over a white rose.
+   Hover turns the handle and darkens the rose; an open line stays turned. */
 .spaces__toggle i,
-.faq__item summary i {
+.faq__item summary i,
+.guide__state i {
   position: relative;
   flex: none;
   display: block;
   width: 1.5rem;
   height: 0.25rem;
-  margin-right: 0.15rem;
-  border-radius: 0.125rem;
-  background: var(--accent);
+  margin-right: 0.2rem;
   transform-origin: calc(100% - 0.125rem) 50%;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.55s var(--ease);
 }
 
+/* the handle itself, drawn over the rose */
 .spaces__toggle i::after,
-.faq__item summary i::after {
+.faq__item summary i::after,
+.guide__state i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.125rem;
+  background: var(--accent);
+}
+
+/* the rose */
+.spaces__toggle i::before,
+.faq__item summary i::before,
+.guide__state i::before {
   content: '';
   position: absolute;
   top: 50%;
-  right: -0.15rem;
+  right: -0.2rem;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgba(40, 76, 86, 0.28);
   transform: translateY(-50%);
+  transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 
-.on-dark .spaces__toggle i::after,
-.on-dark .faq__item summary i::after {
-  background: currentColor;
-}
-
+.spaces__toggle:hover i,
+.spaces__toggle:focus-visible i,
 .spaces__item.is-open .spaces__toggle i,
-.faq__item[open] summary i {
+.faq__item summary:hover i,
+.faq__item summary:focus-visible i,
+.faq__item[open] summary i,
+.guide__toggle:hover .guide__state i,
+.guide__toggle:focus-visible .guide__state i,
+.guide.is-open .guide__state i {
   transform: rotate(-28deg);
+}
+
+.spaces__toggle:hover i::before,
+.spaces__toggle:focus-visible i::before,
+.spaces__item.is-open .spaces__toggle i::before,
+.faq__item summary:hover i::before,
+.faq__item summary:focus-visible i::before,
+.faq__item[open] summary i::before,
+.guide__toggle:hover .guide__state i::before,
+.guide__toggle:focus-visible .guide__state i::before,
+.guide.is-open .guide__state i::before {
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
 .spaces__panel {
@@ -2423,37 +2452,9 @@ h2,
   letter-spacing: -0.03em;
 }
 
-/* FAQ guides: "Read" with the door handle (orange handle on its round
-   rose, as on the Menu button); the handle turns when the guide opens. */
+/* FAQ guides: "Read" beside the door handle */
 .guide__state {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-}
-
-.guide__state i {
-  position: relative;
-  z-index: 1;
-  order: 1;
-  display: block;
-  width: 1.5rem;
-  height: 0.25rem;
-  border-radius: 0.125rem;
-  background: var(--accent);
-  transform-origin: calc(100% - 0.125rem) 50%;
-  transition: transform 0.5s var(--ease);
-}
-
-.guide__state::after {
-  content: '';
-  order: 2;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-left: calc(-0.6rem - 0.4rem);
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.guide.is-open .guide__state i {
-  transform: rotate(-28deg);
+  gap: 0.8rem;
 }

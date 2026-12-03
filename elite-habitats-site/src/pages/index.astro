@@ -203,20 +203,20 @@ const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].
       <div class="spaces__list" data-spaces>
         {
           spaces.map((s, i) => (
-            <div class:list={['spaces__item', i === 0 && 'is-open']} data-space>
+            <div class="spaces__item" data-space>
               <h3 class="spaces__title">
                 <button
                   class="spaces__toggle"
                   type="button"
                   id={`space-btn-${i}`}
-                  aria-expanded={i === 0 ? 'true' : 'false'}
+                  aria-expanded="false"
                   aria-controls={`space-${i}`}
                 >
                   <span>{s.label}</span>
                   <i aria-hidden="true"></i>
                 </button>
               </h3>
-              <div class="spaces__panel" id={`space-${i}`} role="region" aria-labelledby={`space-btn-${i}`} inert={i !== 0}>
+              <div class="spaces__panel" id={`space-${i}`} role="region" aria-labelledby={`space-btn-${i}`} inert>
                 <div>
                   <p>{s.text}</p>
                   <p class="spaces__suits">Suits the {s.product.short}</p>
