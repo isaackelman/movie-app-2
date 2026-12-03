@@ -71,7 +71,7 @@ def img_token(m):
         if url.startswith("/photos/"):   # our own photo, shipped with the build
             f = web / url.lstrip("/")
         else:
-            f = here / "imgs" / (hashlib.md5(url.encode()).hexdigest() + ".jpg")
+            f = here / "imgs_hd" / (hashlib.md5(url.encode()).hexdigest() + ".jpg")
         img_index[url] = len(images)
         images.append(b64(f.read_bytes(), "image/jpeg"))
     return f"@@IMG{img_index[url]}@@"
