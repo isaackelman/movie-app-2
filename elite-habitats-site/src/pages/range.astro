@@ -7,15 +7,15 @@ import { products, x } from '../data/products.js';
 
 <Base
   title="Our range"
-  description="Two tiny homes, a studio office and an outdoor shower pod. See each design and configure it on the page."
+  description="Customisable designs from Elite Habitats: tiny homes, a studio office and an outdoor shower pod. Customise each one on its page."
   page="range"
 >
   <section class="page-head wrap">
     <div class="grid">
       <h1>The range</h1>
       <p class="lead">
-        Four designs to begin with. Each is built to a set footprint, and each can be configured right here, from its
-        own description.
+        Every design is a starting point. Choose a footprint, then customise the facilities, layout and finishes to
+        create the space that works for you, right here on the page.
       </p>
       <nav class="range-index" aria-label="Designs">
         {products.map((p) => <a class="link" href={`#${p.id}`}>{p.short}</a>)}
@@ -68,7 +68,7 @@ import { products, x } from '../data/products.js';
 
             <div class="product__cta">
               <button class="btn" type="button" data-configure={p.id} aria-expanded="false" aria-controls={`configure-${p.id}`}>
-                Configure this design<span class="sr-only">: {p.short}</span>
+                Customise this design<span class="sr-only">: {p.short}</span>
               </button>
               <a class="link" href="/contact/">Ask a question first</a>
             </div>
@@ -82,11 +82,11 @@ import { products, x } from '../data/products.js';
 
   <section class="band section wrap on-dark">
     <div class="grid">
-      <h2>The price we quote is for the building. Your site is priced separately.</h2>
+      <h2>Your price covers the space itself. Your site is priced separately.</h2>
       <div class="band__body">
         <p>
-          Delivery, footings, site works and service connections depend on where the habitat is going, so we list them
-          apart from the supply price and confirm them once we know your site.
+          Delivery, footings, site works and service connections depend on your property, so our site assessment team
+          prices them separately once we know your site.
         </p>
         <a class="btn btn--light" href="/how-it-works/">See how it works</a>
       </div>

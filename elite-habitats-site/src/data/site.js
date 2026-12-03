@@ -41,23 +41,23 @@ export const nav = [
 export const steps = [
   {
     name: 'Choose',
-    text: 'Pick the design that fits the job and the site. Four to begin with, each on a set footprint.',
+    text: 'Find the design that suits how you will use it, from a studio office to a self-contained tiny home.',
   },
   {
-    name: 'Configure',
-    text: 'Select the exterior, the lining and the extras from the product page, then send it to us.',
+    name: 'Customise',
+    text: 'Choose your finishes, facilities and extras. Our design consultants review every selection with you.',
   },
   {
-    name: 'Confirm',
-    text: 'We check your site details and the likely approval pathway, then fix the specification and the price.',
+    name: 'Site assessment',
+    text: 'Our site assessment team checks your property, access and approvals, then we confirm your price.',
   },
   {
     name: 'Manufacture',
-    text: 'Your habitat is built and checked off site, so the work in your yard is short.',
+    text: 'Your space is built off-site in our workshop and quality-checked before it leaves.',
   },
   {
-    name: 'Deliver',
-    text: 'It arrives by truck, is positioned on your site and handed over with its documents.',
+    name: 'Delivery',
+    text: 'It arrives whole, is set in place on your site and handed over with its documents.',
   },
 ];
 

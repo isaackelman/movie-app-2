@@ -33,16 +33,16 @@ export const articles = [
     slug: 'buying-a-tiny-home',
     group: 'buying',
     title: 'Buying a tiny home: where to start',
-    summary: 'The short version: choose a design, configure it, and talk to us about your site.',
+    summary: 'The short version: choose a design, customise it, and talk to our team about your site.',
     body: [
-      { p: 'Buying a small building is simpler when you start from a set design. Every habitat in our range has a fixed footprint, a published list of what comes with it, and a short list of finishes and extras to choose from.' },
+      { p: 'Buying a tiny home is simpler when you start from a considered design. Every design in our range has a proven footprint, a published list of what comes with it, and a curated list of finishes and extras to customise it with.' },
       { h2: 'The steps' },
       {
         ul: [
           'Browse the range and pick the design that suits how you will use it.',
-          'Open the configurator in that design’s description and choose your finishes and extras.',
-          'Send the configuration to us with your postcode and a few details about your site.',
-          'We reply with a price for the building and the costs that depend on your site.',
+          'Use the configurator on that design’s page to choose your finishes, facilities and extras.',
+          'Send your selections to us with your postcode and a few details about your site.',
+          'One of our design consultants reviews your selections and replies with a price for your space, and our site assessment team prices the costs that depend on your site.',
         ],
       },
       { p: 'Before you commit, read our guide to council approval so you know which rules apply to where the building will go and how it will be used.' },
@@ -115,12 +115,20 @@ export const articles = [
     slug: 'council-approval-nsw',
     group: 'approvals',
     title: 'Do you need council approval for a tiny home in NSW?',
-    summary: 'Requirements depend on your local council, so check with them first.',
+    summary: 'Often not, but it depends on your council and how the home will be used. Here is how to find out for your property.',
     disclaimer: true,
     body: [
-      { p: 'Approval requirements vary between councils, so we recommend confirming the position for your property with your local council before you order.' },
-      { p: 'The homes in our range are classified as caravans, which do not require council approval.' },
-      { p: 'If you have any questions, or need product details to share with your council, get in touch.' },
+      { p: 'Our homes are built to be moveable dwellings, which NSW regulates differently from a granny flat. In many cases one can be placed on a residential lot for use by your own household without a development application.' },
+      { p: 'The answer can change if the home will be rented out, permanently connected to services, or placed on land with heritage, flood or bushfire controls.' },
+      { h2: 'How to find out for your property' },
+      {
+        ul: [
+          'Search your council’s website for “moveable dwellings” or “tiny homes”. Many councils publish a fact sheet.',
+          'Call the council’s duty planner with your address, the size of the home and how you will use it.',
+          'Ask us for the product specifications to pass on to your council.',
+          'Get the answer in writing before you order.',
+        ],
+      },
     ],
     sources: [src.regulation],
     links: [
@@ -166,13 +174,22 @@ export const articles = [
     slug: 'short-stay-letting',
     group: 'approvals',
     title: 'Can I use a tiny home for short-stay letting?',
-    summary: 'The rules for letting depend on your council, so check with them first.',
+    summary: 'Often, yes, but there are rules to follow before you list it. Here are the steps in NSW.',
     disclaimer: true,
     body: [
-      { p: 'Whether you can offer a tiny home as short-stay accommodation depends on your property and your local council.' },
-      { p: 'We recommend speaking to your council about your plans before you order. If you have questions about our range, get in touch.' },
+      { p: 'In NSW, short-term rental accommodation must be registered, and the home itself must be allowed to be used as accommodation on your land. That can need council approval even where living in it yourself does not.' },
+      { h2: 'Before you list it' },
+      {
+        ul: [
+          'Confirm with your council that the home can be used as accommodation on your land.',
+          'Register the property on the NSW Planning Portal’s short-term rental accommodation register.',
+          'Meet the NSW fire safety standard for short-term rentals.',
+          'Check the limits that apply to you. In Greater Sydney, stays where you are not on site are capped at 180 nights a year, and some councils set lower caps.',
+          'Tell your insurer.',
+        ],
+      },
     ],
-    sources: [src.stra],
+    sources: [src.stra, src.straPortal, src.straHosts],
     links: [
       { href: '/contact/', label: 'Contact us' },
       { href: '/range/', label: 'Explore the range' },
@@ -244,7 +261,7 @@ export const articles = [
       { h2: 'Standards to plan for' },
       { p: 'The regulation and council conditions cover matters such as one dwelling per site, separation distances between dwellings on neighbouring sites, setbacks from internal park roads, fire safety, and connections to water, drainage and sewerage. Your council will confirm what applies to your park.' },
       { h2: 'Ordering more than one' },
-      { p: 'Building to set designs suits multi-unit orders: every unit is built to the same specification and finished the same way. If you operate a park and are planning new sites or replacing old units, get in touch to discuss numbers, timing and delivery.' },
+      { p: 'Our off-site build suits multi-unit orders: every unit is built to the same specification and finished the same way. If you operate a park and are planning new sites or replacing old units, our team can discuss numbers, timing and delivery with you.' },
     ],
     sources: [src.regulation, src.parksCircular, src.parksEsc],
     links: [

@@ -64,7 +64,7 @@ function finish(done, result, name, what) {
   $('h3', done).textContent = result === 'sent' ? `Thanks, ${first}.` : 'Not sent yet.';
   $('p', done).textContent =
     result === 'sent'
-      ? `We have your ${what} and will reply with a price and next steps.`
+      ? `We have your ${what}. One of our design consultants will review it and reply with a price and next steps.`
       : `Your ${what} is complete, but this form is not connected to an inbox yet, so nothing was sent.`;
   done.hidden = false;
   done.focus();
