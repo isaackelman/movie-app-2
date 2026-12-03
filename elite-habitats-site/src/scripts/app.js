@@ -176,10 +176,11 @@ async function initHero() {
   tl.to(mark, { rise: 1, duration: 1.5, ease: 'power3.out', onUpdate: mark.draw }, 0.15)
     .to(mark, { open: 1, duration: 2, ease: 'expo.inOut', onUpdate: mark.draw }, '-=0.45')
     .fromTo(imgs[0], { scale: 1.24 }, { scale: 1, duration: 3.6, ease: 'power2.inOut' }, 0.15)
-    .add(() => document.documentElement.classList.remove('intro'));
-  tl.to(scrim, { autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, '-=1')
-    .to(split.lines, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09 }, '-=1')
-    .to([aside, header], { autoAlpha: 1, duration: 1.1, ease: 'power2.out', stagger: 0.1 }, '-=0.9')
+    .add(() => document.documentElement.classList.remove('intro'), 3.2);
+  // Text arrives as the logo finishes opening (the photo opens fully at 3.2 s).
+  tl.to(scrim, { autoAlpha: 1, duration: 0.9, ease: 'power2.out' }, 2.5)
+    .to(split.lines, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 2.6)
+    .to([aside, header], { autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 2.9)
     .add(() => {
       // Every 20 seconds the next photo slides in slowly from the side.
       const show = makeHeroSlide(imgs);
