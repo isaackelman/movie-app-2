@@ -436,7 +436,8 @@ function initGuides() {
   const setOpen = (guide, open) => {
     guide.classList.toggle('is-open', open);
     $('.guide__toggle', guide).setAttribute('aria-expanded', String(open));
-    $('[data-guide-state]', guide).textContent = open ? 'Close' : 'Read';
+    const label = $('[data-guide-state]', guide);
+    if (label) label.textContent = open ? 'Close' : 'Read';
     // Pinned and scroll-linked sections below need the new page height.
     setTimeout(() => ScrollTrigger.refresh(), 850);
   };

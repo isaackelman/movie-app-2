@@ -1,27 +1,10 @@
 /* Elite Habitats — design tokens and global styles */
 
-/* One typeface, as in the logo: Agrandir. Grand Light for the large
-   headings, Regular and Bold for everything else so it reads easily. */
+/* One typeface across the whole site: Geist (variable, every weight). */
 @font-face {
-  font-family: 'Agrandir Grand';
-  src: url('/fonts/agrandir-grand-light.woff2') format('woff2');
+  font-family: 'Geist';
+  src: url('/fonts/geist.woff2') format('woff2');
   font-weight: 100 900;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: 'Agrandir';
-  src: url('/fonts/agrandir-regular.woff2') format('woff2');
-  font-weight: 100 500;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: 'Agrandir';
-  src: url('/fonts/agrandir-bold.woff2') format('woff2');
-  font-weight: 600 900;
   font-style: normal;
   font-display: block;
 }
@@ -36,9 +19,9 @@
   --teal: #284c56;
   --accent: #ff914d;
 
-  --display: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
-  --grand: 'Agrandir Grand', 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
-  --text: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --grand: var(--display);
+  --text: var(--display);
 
   --fs-hero: clamp(2.5rem, 6.2vw, 5.25rem);
   --fs-h1: clamp(2.5rem, 5.4vw, 4.75rem);
@@ -937,7 +920,8 @@ body.is-loading .site-header {
 
 /* Plus that turns to a minus as the line opens */
 .spaces__toggle i,
-.faq__item summary i {
+.faq__item summary i,
+.guide__state i {
   position: relative;
   flex: none;
   width: 1.1rem;
@@ -947,7 +931,9 @@ body.is-loading .site-header {
 .spaces__toggle i::before,
 .spaces__toggle i::after,
 .faq__item summary i::before,
-.faq__item summary i::after {
+.faq__item summary i::after,
+.guide__state i::before,
+.guide__state i::after {
   content: '';
   position: absolute;
   inset: calc(50% - 1px) 0 auto;
@@ -958,12 +944,14 @@ body.is-loading .site-header {
 }
 
 .spaces__toggle i::after,
-.faq__item summary i::after {
+.faq__item summary i::after,
+.guide__state i::after {
   transform: rotate(90deg);
 }
 
 .spaces__item.is-open .spaces__toggle i::after,
-.faq__item[open] summary i::after {
+.faq__item[open] summary i::after,
+.guide.is-open .guide__state i::after {
   transform: rotate(0deg);
 }
 
@@ -2370,20 +2358,6 @@ a.index__row:hover h3 {
   white-space: nowrap;
 }
 
-.guide__state i {
-  display: block;
-  width: 1.1rem;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform-origin: calc(100% - 1px) 50%;
-  transition: transform 0.55s var(--ease);
-}
-
-.guide.is-open .guide__state i {
-  transform: rotate(-28deg);
-}
-
 .guide__panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -2439,7 +2413,8 @@ a.index__row:hover h3 {
 }
 
 
-/* Large text: Agrandir Grand, thickened slightly for legibility */
+
+/* Large text in Geist: a medium weight, tightly set */
 h1,
 h2,
 .display,
@@ -2447,12 +2422,6 @@ h2,
 .close__text .display,
 .site-nav__links a,
 .steps__list li::before {
-  font-family: var(--grand);
-  font-weight: 400;
-  -webkit-text-stroke: 0.018em currentColor;
-}
-
-/* Smaller text: thickened slightly so the Regular cut reads easily */
-body {
-  -webkit-text-stroke: 0.4px currentColor;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
