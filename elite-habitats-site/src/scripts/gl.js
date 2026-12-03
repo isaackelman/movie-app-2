@@ -270,12 +270,19 @@ export class Stage {
       });
     };
 
-    return { u, ready, start: () => setInterval(next, 6500) };
+    // Remove the hero from the WebGL stage (the page then shows plain photos,
+    // which cannot go blank if a phone drops the WebGL context).
+    const stop = () => {
+      mesh.visible = false;
+      this.scene.remove(mesh);
+      this.items = this.items.filter((i) => i !== item);
+    };
+    return { u, ready, start: () => setInterval(next, 6500), stop };
   }
 
   update(dt, velocity) {
     this.time += dt;
-    const bend = clamp(velocity * 0.0002, -0.015, 0.015);
+    const bend = clamp(velocity * 0.0001, -0.008, 0.008);
     const { w, h } = this;
     for (const item of this.items) {
       if (!item.ready) continue;

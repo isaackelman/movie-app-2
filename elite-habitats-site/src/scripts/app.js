@@ -100,7 +100,7 @@ async function initStage() {
   const canvas = $('canvas.gl');
   const targets = $$('img[data-gl]');
   const hero = $('[data-hero]');
-  const full = false;
+  const full = finePointer && matchMedia(WIDE).matches;
   if (reduce || !canvas || (full ? !targets.length && !hero : !hero)) return null;
   try {
     const { Stage } = await import('./gl.js');
@@ -147,7 +147,7 @@ async function initHero() {
   const hero = $('[data-hero]');
   if (!hero) return;
   const media = $('.hero__media', hero);
-  const imgs = $$('img', media);
+  const imgs = $$('img:not(.hero__next)', media);
   const scrim = $('.hero__scrim', hero);
   const h1 = $('h1', hero);
   const aside = $('.hero__aside', hero);
@@ -189,40 +189,29 @@ async function initHero() {
     .to(split.lines, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09 }, '-=1')
     .to([aside, header], { autoAlpha: 1, duration: 1.1, ease: 'power2.out', stagger: 0.1 }, '-=0.9')
     .add(() => {
-      if (glHero) glHero.start();
-      else {
-        const show = makeHeroCycle(imgs);
-        setInterval(show, 6500);
-      }
+      // The opening reveal is drawn in WebGL; from here on the hero is the plain
+      // photo, which stays put whatever the browser does to WebGL.
+      if (glHero) {
+        glHero.stop();
+        hero.classList.add('no-gl');
+        }
     });
 
-  gsap.to($('.hero__content', hero), {
-    yPercent: -22,
-    ease: 'none',
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-  });
-  if (!glHero) {
-    gsap.to(media, {
-      yPercent: 14,
-      ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    });
+  // The first photo stays. Scrolling holds the hero and wipes up to the next photo.
+  const next = $('.hero__next', hero);
+  const st = { trigger: hero, start: 'top top', end: '+=100%', pin: true, scrub: true };
+  const wipe = gsap.timeline({ scrollTrigger: st });
+  if (next) {
+    wipe
+      .fromTo(next, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, ease: 'none' }, 0)
+      .fromTo(imgs[0], { yPercent: 0 }, { yPercent: -12, ease: 'none' }, 0);
   }
-}
-
-function makeHeroCycle(imgs) {
-  let i = 0;
-  return () => {
-    imgs[i].classList.remove('is-active');
-    i = (i + 1) % imgs.length;
-    imgs[i].classList.add('is-active');
-  };
+  wipe.fromTo($('.hero__content', hero), { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: 0, ease: 'none', duration: 0.6 }, 0);
 }
 
 /* Frames: sliding-door reveal and parallax, in the shader where one exists */
 function initFrames() {
-  // Photos are shown still. The opening reveal is the one image animation.
-  return;
+  if (reduce) return;
   $$('.frame').forEach((frame) => {
     if (frame.closest('[data-stack], .hero, .close')) return;
     const img = $('img', frame);
@@ -238,7 +227,7 @@ function initFrames() {
         trigger,
         start,
         once: true,
-        onEnter: () => gsap.to(item.u.uReveal, { value: 1, duration: 1.6, ease: 'expo.out', delay }),
+        onEnter: () => gsap.to(item.u.uReveal, { value: 1, duration: 2.6, ease: 'power3.out', delay }),
       });
       return;
     }
@@ -246,25 +235,25 @@ function initFrames() {
     // Plain-image hover: the same slow, slight push-in the shader gives.
     if (finePointer) {
       const zone = frame.closest('a, figure') || frame;
-      zone.addEventListener('pointerenter', () => gsap.to(img, { scale: 1.2, duration: 1.4, ease: 'power3.out' }));
-      zone.addEventListener('pointerleave', () => gsap.to(img, { scale: 1.16, duration: 1.4, ease: 'power3.out' }));
+      zone.addEventListener('pointerenter', () => gsap.to(img, { scale: 1.14, duration: 2, ease: 'power2.out' }));
+      zone.addEventListener('pointerleave', () => gsap.to(img, { scale: 1.1, duration: 2, ease: 'power2.out' }));
     }
 
     gsap.fromTo(
       frame,
       { clipPath: DOOR_SHUT },
-      { clipPath: DOOR_OPEN, duration: 1.5, ease: 'expo.out', delay, scrollTrigger: { trigger, start, once: true } }
+      { clipPath: DOOR_OPEN, duration: 2.4, ease: 'power3.out', delay, scrollTrigger: { trigger, start, once: true } }
     );
     gsap.fromTo(
       img,
-      { scale: 1.4 },
-      { scale: 1.16, duration: 1.9, ease: 'expo.out', delay, scrollTrigger: { trigger, start, once: true } }
+      { scale: 1.22 },
+      { scale: 1.1, duration: 2.8, ease: 'power3.out', delay, scrollTrigger: { trigger, start, once: true } }
     );
     if (!group) {
       gsap.fromTo(
         img,
-        { yPercent: -5 },
-        { yPercent: 5, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } }
+        { yPercent: -3 },
+        { yPercent: 3, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } }
       );
     }
   });

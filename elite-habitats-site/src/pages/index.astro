@@ -7,9 +7,9 @@ import { articleBySlug, groups } from '../data/articles.js';
 
 const heroImages = [
   { id: photos.heroField, alt: 'A dark-clad cabin standing in a pale field at the edge of a forest' },
-  { id: photos.heroDusk, alt: 'Two dark cabins joined by a timber deck at dusk' },
-  { id: photos.heroPines, alt: 'A dark gabled cabin among tall pines' },
 ];
+// Scrolling down the hero wipes up to this photo.
+const heroNext = { id: '/photos/tiny-home-3x6.jpg', alt: 'The Tiny Home 3×6' };
 
 // 2f. "What could you make room for?" Each line opens to a short description
 // and a link to the design that suits it. DRAFT copy and image choices:
@@ -62,7 +62,7 @@ const faqs = [
       'Often not, but it depends on your council and on how the home will be used. Our homes are built to be moveable dwellings, which NSW regulates differently from a granny flat. In many cases one can be placed on a residential lot for use by your own household without a development application. The answer can change if the home will be rented out, permanently connected to services, or placed on land with heritage, flood or bushfire controls.',
       'To find out for your property: search your council’s website for “moveable dwellings” or “tiny homes”, as many publish a fact sheet. Then call the council’s duty planner with your address, the size of the home and how you will use it. We can send you the product specifications to pass on. Get the answer in writing before you order.',
     ],
-    href: '/resources/council-approval-nsw/',
+    href: '/faq/council-approval-nsw/',
   },
   {
     q: 'Can I use a tiny home for short-stay letting?',
@@ -70,7 +70,7 @@ const faqs = [
       'Often, yes, but there are rules to follow before you list it. In NSW, short-term rental accommodation must be registered, and the home itself must be allowed to be used as accommodation on your land, which can need council approval even where living in it yourself does not.',
       'Before you list: confirm the use with your council; register the property on the NSW Planning Portal’s short-term rental accommodation register; meet the NSW fire safety standard for short-term rentals; check the limits that apply to you (in Greater Sydney, stays where you are not on site are capped at 180 nights a year, and some councils set lower caps); and tell your insurer.',
     ],
-    href: '/resources/short-stay-letting/',
+    href: '/faq/short-stay-letting/',
   },
   {
     q: 'Can I put a tiny home in my backyard?',
@@ -78,14 +78,14 @@ const faqs = [
       'Usually, yes. Two things decide it: your council’s rules, covered above, and whether the home can be delivered. Delivery needs a clear path or crane access to the spot, and a level, firm base for the home to sit on.',
       'Send us your address and a few photos of the site and our team will check access before you order.',
     ],
-    href: '/resources/tiny-home-in-backyard/',
+    href: '/faq/tiny-home-in-backyard/',
   },
   {
     q: 'What size do I need?',
     a: [
       'Start from how the space will be used. Six square metres (3 × 2 m) suits a studio office. Fifteen square metres (3 × 5 m) makes a guest room or a quiet retreat. Eighteen square metres (3 × 6 m) leaves room for a kitchenette and bathroom, for family or paying guests who stay longer.',
     ],
-    href: '/resources/what-size-tiny-home/',
+    href: '/faq/what-size-tiny-home/',
   },
 ];
 
@@ -128,7 +128,7 @@ const chapters = [
 
 const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].map((slug) => {
   const a = articleBySlug(slug);
-  return { title: a.title, topic: groups.find((g) => g.id === a.group).title, href: `/resources/#${slug}` };
+  return { title: a.title, topic: groups.find((g) => g.id === a.group).title, href: `/faq/#${slug}` };
 });
 ---
 
@@ -146,6 +146,7 @@ const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].
           />
         ))
       }
+      <img class="hero__next" src={img(heroNext.id, 2200)} alt={heroNext.alt} />
     </div>
     <div class="hero__scrim"></div>
     <div class="hero__content on-dark">
@@ -184,7 +185,7 @@ const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].
       {
         products.map((p) => (
           <a class="range__card" href={`/range/#${p.id}`}>
-            <Frame id={p.image} alt={p.alt} w={1200} ar="1 / 1" eager />
+            <Frame id={p.image} alt={p.alt} w={1200} ar="1 / 1" gl axis="x" eager />
             <div class="range__meta">
               <h3 set:html={x(p.name)} />
               <span>{p.area ? `${p.footprint}, ${p.area}` : 'Sized to suit'}</span>
@@ -303,7 +304,7 @@ const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].
       <div class="index__head">
         <h2 id="faq-title">FAQ</h2>
         <p>Straight answers to the questions people ask before they buy.</p>
-        <p style="margin-top:1rem"><a class="link" href="/resources/">All questions and guides</a></p>
+        <p style="margin-top:1rem"><a class="link" href="/faq/">All FAQs</a></p>
       </div>
       <div class="faq__list">
         {

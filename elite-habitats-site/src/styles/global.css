@@ -18,13 +18,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Agrandir Grand';
-  src: url('/fonts/agrandir-grand-light.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   --paper: #f4f2ee;
@@ -37,7 +30,7 @@
   --accent: #ff914d;
 
   --display: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
-  --grand: 'Agrandir Grand', 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
+  --grand: var(--display);
   --text: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
 
   --fs-hero: clamp(2.5rem, 6.2vw, 5.25rem);
@@ -705,9 +698,16 @@ figcaption,
   opacity: 1;
 }
 
-html.gl-on .hero:not(.no-gl) .hero__media img,
-html.gl-hero .hero:not(.no-gl) .hero__media img {
+html.gl-on .hero:not(.no-gl) .hero__media img:not(.hero__next),
+html.gl-hero .hero:not(.no-gl) .hero__media img:not(.hero__next) {
   opacity: 0 !important;
+}
+
+.hero__media img.hero__next {
+  opacity: 1;
+  z-index: 1;
+  transition: none;
+  clip-path: inset(100% 0% 0% 0%);
 }
 
 .hero__scrim {
@@ -735,9 +735,9 @@ html.gl-hero .hero:not(.no-gl) .hero__media img {
 .hero h1,
 .close__text h2,
 .close__text .display {
-  font-family: var(--grand);
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 .hero h1 {
@@ -1005,16 +1005,16 @@ body.is-loading .site-header {
 .spaces__view img {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  clip-path: inset(0 0 0 100%);
 }
 
 .spaces__view img.is-active {
-  opacity: 1;
+  clip-path: inset(0 0 0 0);
   z-index: 1;
 }
 
 .spaces__view img.was-active {
-  opacity: 1;
+  clip-path: inset(0 0 0 0);
 }
 
 @media (max-width: 56rem) {
@@ -2199,7 +2199,15 @@ a.index__row:hover h3 {
 
 /* The two held pictures on the home page get the same slight push-in on hover */
 .spaces__view img {
-  transition: opacity 1.4s ease;
+  transition:
+    clip-path 1.8s cubic-bezier(0.65, 0, 0.35, 1),
+    transform 2s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-stack]:hover img {
+    transform: scale(1.03);
+  }
 }
 
 .made__view img {

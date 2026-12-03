@@ -50,7 +50,7 @@ export const articles = [
     links: [
       { href: '/range/', label: 'Explore the range' },
       { href: '/how-it-works/', label: 'See how it works' },
-      { href: '/resources/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
+      { href: '/faq/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
     ],
   },
   {
@@ -104,7 +104,7 @@ export const articles = [
       { p: 'If you are weighing up the two, look through the range or get in touch and we will talk it through with you.' },
     ],
     links: [
-      { href: '/resources/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
+      { href: '/faq/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
       { href: '/range/', label: 'Explore the range' },
       { href: '/contact/', label: 'Contact us' },
     ],
@@ -149,7 +149,7 @@ export const articles = [
     ],
     sources: [src.regulation],
     links: [
-      { href: '/resources/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
+      { href: '/faq/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
       { href: '/range/', label: 'Explore the range' },
     ],
   },
@@ -166,7 +166,7 @@ export const articles = [
     ],
     sources: [src.regulation],
     links: [
-      { href: '/resources/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
+      { href: '/faq/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
       { href: '/approvals/', label: 'Understanding your approval pathway' },
     ],
   },
@@ -221,7 +221,7 @@ export const articles = [
     ],
     sources: [src.ato, src.stra],
     links: [
-      { href: '/resources/short-stay-letting/', label: 'Can I use a tiny home for short-stay letting?' },
+      { href: '/faq/short-stay-letting/', label: 'Can I use a tiny home for short-stay letting?' },
       { href: '/range/', label: 'See designs and pricing' },
     ],
   },
@@ -244,7 +244,7 @@ export const articles = [
     ],
     sources: [src.regulation, src.byron, src.agritourism, src.agriGuide],
     links: [
-      { href: '/resources/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
+      { href: '/faq/council-approval-nsw/', label: 'Do you need council approval in NSW?' },
       { href: '/contact/', label: 'Talk to us about your property' },
     ],
   },
