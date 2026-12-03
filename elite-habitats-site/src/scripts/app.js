@@ -280,7 +280,7 @@ function initFrames() {
     if (!img) return;
     const group = frame.closest('[data-reveal-group]');
     const trigger = group || frame;
-    const delay = group ? $$('.frame', group).indexOf(frame) * 0.12 : 0;
+    const delay = group ? $$('.frame', group).indexOf(frame) * 0.25 : 0;
     const start = group ? 'top 70%' : 'top 88%';
 
     if (stage && stageFull && img.hasAttribute('data-gl')) {
@@ -297,25 +297,25 @@ function initFrames() {
     // Plain-image hover: the same slow, slight push-in the shader gives.
     if (finePointer) {
       const zone = frame.closest('a, figure') || frame;
-      zone.addEventListener('pointerenter', () => gsap.to(img, { scale: 1.14, duration: 2, ease: 'power2.out' }));
-      zone.addEventListener('pointerleave', () => gsap.to(img, { scale: 1.1, duration: 2, ease: 'power2.out' }));
+      zone.addEventListener('pointerenter', () => gsap.to(img, { scale: 1.07, duration: 2.6, ease: 'power2.out' }));
+      zone.addEventListener('pointerleave', () => gsap.to(img, { scale: 1.05, duration: 2.6, ease: 'power2.out' }));
     }
 
     gsap.fromTo(
       frame,
       { clipPath: DOOR_SHUT },
-      { clipPath: DOOR_OPEN, duration: 2.4, ease: 'power3.out', delay, scrollTrigger: { trigger, start, once: true } }
+      { clipPath: DOOR_OPEN, duration: 3.4, ease: 'power2.inOut', delay, scrollTrigger: { trigger, start, once: true } }
     );
     gsap.fromTo(
       img,
-      { scale: 1.22 },
-      { scale: 1.1, duration: 2.8, ease: 'power3.out', delay, scrollTrigger: { trigger, start, once: true } }
+      { scale: 1.1 },
+      { scale: 1.05, duration: 4, ease: 'power2.out', delay, scrollTrigger: { trigger, start, once: true } }
     );
     if (!group) {
       gsap.fromTo(
         img,
-        { yPercent: -3 },
-        { yPercent: 3, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } }
+        { yPercent: -1.5 },
+        { yPercent: 1.5, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } }
       );
     }
   });
