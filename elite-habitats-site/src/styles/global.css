@@ -32,7 +32,7 @@
   --stone: #d8d6d0;
   --white: #fbfaf8;
   --ink: #284c56;
-  --ink-soft: #55676b;
+  --ink-soft: #3f5459;
   --teal: #284c56;
   --accent: #ff914d;
 
@@ -2450,4 +2450,9 @@ h2,
   font-family: var(--grand);
   font-weight: 400;
   -webkit-text-stroke: 0.018em currentColor;
+}
+
+/* Smaller text: thickened slightly so the Regular cut reads easily */
+body {
+  -webkit-text-stroke: 0.4px currentColor;
 }
