@@ -29,10 +29,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link rel="preload" href="/fonts/agrandir-grand-light.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/agrandir-wide-light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/agrandir-regular.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline define:vars={{ loading }}>
       document.documentElement.classList.add('js');
       if (loading && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Hero photo starts hidden inside the logo mark until the intro plays.
+        document.documentElement.classList.add('intro');
+        setTimeout(() => document.documentElement.classList.remove('intro'), 7000);
         document.addEventListener('DOMContentLoaded', () => {
           document.body.classList.add('is-loading');
           // Never leave the page hidden if the script that reveals it fails.

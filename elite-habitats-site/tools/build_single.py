@@ -14,13 +14,13 @@ css = re.sub(r"url\((['\"]?)(/fonts/[^'\")]+)\1\)",
              lambda m: "url(" + b64((web / m.group(2).lstrip("/")).read_bytes(), "font/woff2") + ")", css)
 assert "/fonts/" not in css
 base_name = next(A.glob("Base.astro_*.js")).name
-gl_name = next(A.glob("gl.*.js")).name
+gl_name = next((f.name for f in A.glob("gl.*.js")), None)
 forms_name = next(A.glob("forms.*.js")).name
 
 base_js = (A / base_name).read_text()
-base_js = base_js.replace(f"import(`./{gl_name}`)", "import(`eh-gl`)")
+if gl_name: base_js = base_js.replace(f"import(`./{gl_name}`)", "import(`eh-gl`)")
 base_js = base_js.replace(f"import(`./{forms_name}`)", "import(`eh-forms`)")
-gl_js = (A / gl_name).read_text().replace(f'"./{base_name}"', '"eh-base"')
+gl_js = (A / gl_name).read_text().replace(f'"./{base_name}"', '"eh-base"') if gl_name else "export {};"
 forms_js = (A / forms_name).read_text().replace(f'"./{base_name}"', '"eh-base"')
 # Pages run inside a frame whose own address can't carry "#guide"; the
 # scripts read the requested anchor from __ehAnchor until a real one exists.

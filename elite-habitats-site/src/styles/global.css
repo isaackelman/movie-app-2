@@ -1,8 +1,7 @@
 /* Elite Habitats — design tokens and global styles */
 
-/* One typeface, as in the logo: Agrandir. Grand Light for headings and
-   display lines, Wide Light for everything else. Each file covers every
-   weight, so the browser never swaps in a fake bold or another font. */
+/* One typeface, as in the logo: Agrandir. Grand Light for the large
+   headings, Regular and Bold for everything else so it reads easily. */
 @font-face {
   font-family: 'Agrandir Grand';
   src: url('/fonts/agrandir-grand-light.woff2') format('woff2');
@@ -13,8 +12,16 @@
 
 @font-face {
   font-family: 'Agrandir';
-  src: url('/fonts/agrandir-wide-light.woff2') format('woff2');
-  font-weight: 100 900;
+  src: url('/fonts/agrandir-regular.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Agrandir';
+  src: url('/fonts/agrandir-bold.woff2') format('woff2');
+  font-weight: 600 900;
   font-style: normal;
   font-display: block;
 }
@@ -29,8 +36,8 @@
   --teal: #284c56;
   --accent: #ff914d;
 
-  --display: 'Agrandir Grand', 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
-  --grand: var(--display);
+  --display: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
+  --grand: 'Agrandir Grand', 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
   --text: 'Agrandir', 'Helvetica Neue', Arial, sans-serif;
 
   --fs-hero: clamp(2.5rem, 6.2vw, 5.25rem);
@@ -697,9 +704,14 @@ figcaption,
   opacity: 1;
 }
 
-html.gl-on .hero:not(.no-gl) .hero__media img,
-html.gl-hero .hero:not(.no-gl) .hero__media img {
-  opacity: 0 !important;
+html.intro .hero__media {
+  clip-path: url(#hero-mark);
+}
+
+.hero__mark {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
 .hero__scrim {
@@ -1142,7 +1154,7 @@ body.is-loading .site-header {
 }
 
 .made__chapter {
-  min-height: 62svh;
+  min-height: 34svh;
 }
 
 .made__chapter h3 {
@@ -2424,4 +2436,18 @@ a.index__row:hover h3 {
 
 .guide__state {
   font-family: var(--text);
+}
+
+
+/* Large text: Agrandir Grand, thickened slightly for legibility */
+h1,
+h2,
+.display,
+.close__text h2,
+.close__text .display,
+.site-nav__links a,
+.steps__list li::before {
+  font-family: var(--grand);
+  font-weight: 400;
+  -webkit-text-stroke: 0.018em currentColor;
 }

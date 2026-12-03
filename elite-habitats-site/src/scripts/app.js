@@ -22,7 +22,7 @@ let stageFull = false;
 
 /* Smooth momentum scrolling */
 if (!reduce) {
-  lenis = new Lenis({ lerp: 0.18 });
+  lenis = new Lenis({ lerp: 0.1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -97,10 +97,11 @@ function initHeader() {
 /* WebGL stage. Image frames go through it on desktop pointers only, so touch
    scrolling never drifts; phones and tablets still get the hero's logo reveal. */
 async function initStage() {
+  return null;
   const canvas = $('canvas.gl');
   const targets = $$('img[data-gl]');
   const hero = $('[data-hero]');
-  const full = finePointer && matchMedia(WIDE).matches;
+  const full = false;
   if (reduce || !canvas || (full ? !targets.length && !hero : !hero)) return null;
   try {
     const { Stage } = await import('./gl.js');
@@ -155,14 +156,14 @@ async function initHero() {
 
   if (reduce) return;
 
-  let glHero = null;
-  if (stage) {
-    glHero = stage.addHero(media, imgs);
-    const ok = await Promise.race([glHero.ready, new Promise((r) => setTimeout(() => r(false), 4500))]);
-    if (!ok) glHero = null;
+  // Wait (briefly) for the first photo so the logo opens onto the picture.
+  if (!imgs[0].complete) {
+    await Promise.race([
+      new Promise((r) => imgs[0].addEventListener('load', r, { once: true })),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
   }
-  // Texture never arrived: show the plain images instead.
-  if (stage && !glHero) hero.classList.add('no-gl');
+  const mark = makeMark(media, $$('#hero-mark polygon', hero));
 
   await document.fonts.ready;
   const split = new SplitText(h1, { type: 'lines', mask: 'lines' });
@@ -171,33 +172,18 @@ async function initHero() {
   document.body.classList.remove('is-loading');
 
   const tl = gsap.timeline();
-  if (glHero) {
-    tl.to(glHero.u.uRise, { value: 1, duration: 1.5, ease: 'power3.out' }, 0.15).to(
-      glHero.u.uOpen,
-      { value: 1, duration: 2, ease: 'expo.inOut' },
-      '-=0.45'
-    );
-  } else {
-    tl.fromTo(
-      media,
-      { clipPath: 'inset(100% 0% 0% 0%)' },
-      { clipPath: DOOR_OPEN, duration: 1.7, ease: 'expo.inOut' },
-      0.15
-    ).fromTo(imgs, { scale: 1.2 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, 0.15);
-  }
+  mark.draw();
+  tl.to(mark, { rise: 1, duration: 1.5, ease: 'power3.out', onUpdate: mark.draw }, 0.15)
+    .to(mark, { open: 1, duration: 2, ease: 'expo.inOut', onUpdate: mark.draw }, '-=0.45')
+    .fromTo(imgs[0], { scale: 1.24 }, { scale: 1, duration: 3.6, ease: 'power2.inOut' }, 0.15)
+    .add(() => document.documentElement.classList.remove('intro'));
   tl.to(scrim, { autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, '-=1')
     .to(split.lines, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09 }, '-=1')
     .to([aside, header], { autoAlpha: 1, duration: 1.1, ease: 'power2.out', stagger: 0.1 }, '-=0.9')
     .add(() => {
-      // The opening reveal is drawn in WebGL; from here on the hero is plain
-      // photos, which stay put whatever the browser does to WebGL.
-      if (glHero) {
-        glHero.stop();
-        hero.classList.add('no-gl');
-      }
-      // Every 8 seconds the next photo slides in slowly from the side.
+      // Every 20 seconds the next photo slides in slowly from the side.
       const show = makeHeroSlide(imgs);
-      setInterval(show, 8000);
+      setInterval(show, 20000);
     });
 
   gsap.to($('.hero__content', hero), {
@@ -210,6 +196,49 @@ async function initHero() {
     ease: 'none',
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
   });
+}
+
+/* The logo's five bars, as a clip on the hero photo. rise grows the bars,
+   open widens them until they cover the frame. */
+function makeMark(media, polys) {
+  const bars = [
+    [0.051, 0.545, 1],
+    [0.23, 0.745, 1],
+    [0.409, 0.945, 1],
+    [0.588, 0.945, -1],
+    [0.9485, 0.545, -1],
+  ];
+  const smooth = (a, b, x) => {
+    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const m = {
+    rise: 0,
+    open: 0,
+    draw: () => {
+      const r = media.getBoundingClientRect();
+      const aspect = r.width / r.height || 1;
+      const h0 = Math.min(0.5, (0.62 * aspect) / 1.113);
+      const w0 = (h0 * 1.113) / aspect;
+      const o = m.open;
+      const sw = mix(w0, 1, o);
+      const sh = mix(h0, 1, o);
+      const ox = mix(0.5 - w0 / 2, 0, o);
+      const oy = mix(0.48 - h0 / 2, 0, o);
+      const hw = mix(0.051, 0.62, o);
+      bars.forEach(([c, h, dir], k) => {
+        const rise = smooth(k * 0.1, k * 0.1 + 0.6, m.rise);
+        const top = (x) => (h + Math.min(0.5, Math.max(-0.5, (x - c) / 0.102)) * 0.114 * dir) * rise + o * 2;
+        const pts = [c - hw, c + hw, c + hw, c + 0.051, c - 0.051, c - hw].map((x, i) => {
+          const y = i < 2 ? 0 : top(x);
+          return `${(ox + x * sw).toFixed(4)},${(1 - (oy + y * sh)).toFixed(4)}`;
+        });
+        polys[k].setAttribute('points', rise > 0 ? pts.join(' ') : '0,0 0,0 0,0');
+      });
+    },
+  };
+  return m;
 }
 
 function makeHeroSlide(imgs) {
@@ -230,7 +259,7 @@ function makeHeroSlide(imgs) {
       {
         clipPath: 'inset(0% 0% 0% 0%)',
         scale: 1,
-        duration: 3,
+        duration: 5,
         ease: 'power2.inOut',
         onComplete: () => {
           cur.classList.remove('is-active');
@@ -238,7 +267,7 @@ function makeHeroSlide(imgs) {
         },
       }
     );
-    gsap.to(cur, { xPercent: -8, duration: 3, ease: 'power2.inOut', onComplete: () => gsap.set(cur, { xPercent: 0 }) });
+    gsap.to(cur, { xPercent: -8, duration: 5, ease: 'power2.inOut', onComplete: () => gsap.set(cur, { xPercent: 0 }) });
   };
 }
 
@@ -325,9 +354,9 @@ function initRange() {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: () => `+=${amount()}`,
+        end: () => `+=${amount() * 3}`,
         pin: true,
-        scrub: true,
+        scrub: 1.5,
         invalidateOnRefresh: true,
       },
     });

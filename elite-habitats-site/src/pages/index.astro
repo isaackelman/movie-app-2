@@ -146,6 +146,11 @@ const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].
         ))
       }
     </div>
+    <svg class="hero__mark" width="0" height="0" aria-hidden="true" focusable="false">
+      <clipPath id="hero-mark" clipPathUnits="objectBoundingBox">
+        {[0, 1, 2, 3, 4].map(() => <polygon points="0,0 0,0 0,0" />)}
+      </clipPath>
+    </svg>
     <div class="hero__scrim"></div>
     <div class="hero__content on-dark">
       <h1>A little more room for life.</h1>
