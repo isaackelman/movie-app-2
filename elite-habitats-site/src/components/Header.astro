@@ -1,0 +1,35 @@
+---
+import Mark from './Mark.astro';
+import Wordmark from './Wordmark.astro';
+import { nav } from '../data/site.js';
+const { current, overDark = false } = Astro.props;
+---
+
+<header class:list={['site-header', overDark && 'is-over-dark']} data-header data-over-dark={overDark ? '' : undefined}>
+  <div class="site-header__bar">
+    <a class="brand" href="/" aria-label="Elite Habitats, home">
+      <Mark />
+      <Wordmark />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span data-menu-label>Menu</span><i></i>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="site-nav__links" data-nav-links>
+        <span class="site-nav__glide" aria-hidden="true" data-nav-glide></span>
+        {
+          nav.map((item) => (
+            <a href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+      <a class="btn site-nav__cta" href="/contact/">Contact us</a>
+    </nav>
+
+    <span class="site-header__progress" aria-hidden="true"></span>
+  </div>
+</header>

@@ -1,0 +1,40 @@
+---
+import { nav } from '../data/site.js';
+import { products } from '../data/products.js';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="wrap grid">
+    <div class="site-footer__logo">
+      <img src="/brand/elite-habitats-logo.png" alt="Elite Habitats" width="400" height="400" loading="lazy" />
+    </div>
+
+    <nav aria-label="The range">
+      <h2>The range</h2>
+      <ul>
+        {products.map((p) => <li><a href={`/range/#${p.id}`}>{p.short}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        {nav.filter((n) => n.id !== 'range').map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Get in touch">
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="/contact/">Send an enquiry</a></li>
+        <li><a href="/range/">Configure a habitat</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__legal">
+      <span>© {year} Elite Habitats</span>
+      <span>Approval requirements depend on your site and intended use. Guidance on this site is general and is not planning or building advice.</span>
+    </div>
+  </div>
+</footer>

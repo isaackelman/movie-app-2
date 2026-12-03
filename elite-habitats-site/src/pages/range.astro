@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import Configurator from '../components/Configurator.astro';
+import { products, x } from '../data/products.js';
+---
+
+<Base
+  title="Our range"
+  description="Two tiny homes, a studio office and an outdoor shower pod. See each design and configure it on the page."
+  page="range"
+>
+  <section class="page-head wrap">
+    <div class="grid">
+      <h1>The range</h1>
+      <p class="lead">
+        Four designs to begin with. Each is built to a set footprint, and each can be configured right here, from its
+        own description.
+      </p>
+      <nav class="range-index" aria-label="Designs">
+        {products.map((p) => <a class="link" href={`#${p.id}`}>{p.short}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {
+    products.map((p, i) => (
+      <section class:list={['product', i % 2 === 1 && 'product--flip']} id={p.id} aria-labelledby={`${p.id}-title`}>
+        <div class="wrap grid">
+          <div class="product__media">
+            <Frame id={p.image} alt={p.alt} w={1800} ar="4 / 3" gl eager={i === 0} />
+            <Frame id={p.detail} alt={p.detailAlt} w={1100} class="frame--detail" gl />
+          </div>
+
+          <div class="product__body">
+            <h2 id={`${p.id}-title`} set:html={x(p.name)} />
+            <p class="product__line">{p.line}</p>
+
+            <dl class="spec">
+              <div>
+                <dt>Footprint</dt>
+                <dd>{p.footprint ?? 'Confirmed for your site'}</dd>
+              </div>
+              {p.area && (
+                <div>
+                  <dt>Floor area</dt>
+                  <dd>{p.area}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Suited to</dt>
+                <dd>{p.suited}</dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd>{p.price ? `From $${p.price.toLocaleString('en-AU')}` : 'On request'}</dd>
+              </div>
+            </dl>
+
+            {p.description.map((d) => <p>{d}</p>)}
+
+            <div class="product__included">
+              <h3>What comes with it</h3>
+              <ul>
+                {p.included.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+
+            <div class="product__cta">
+              <button class="btn" type="button" data-configure={p.id} aria-expanded="false" aria-controls={`configure-${p.id}`}>
+                Configure this design<span class="sr-only">: {p.short}</span>
+              </button>
+              <a class="link" href="/contact/">Ask a question first</a>
+            </div>
+          </div>
+        </div>
+
+        <Configurator product={p} />
+      </section>
+    ))
+  }
+
+  <section class="band section wrap on-dark">
+    <div class="grid">
+      <h2>The price we quote is for the building. Your site is priced separately.</h2>
+      <div class="band__body">
+        <p>
+          Delivery, footings, site works and service connections depend on where the habitat is going, so we list them
+          apart from the supply price and confirm them once we know your site.
+        </p>
+        <a class="btn btn--light" href="/how-it-works/">See how it works</a>
+      </div>
+    </div>
+  </section>
+</Base>

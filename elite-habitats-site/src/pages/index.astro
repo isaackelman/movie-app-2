@@ -1,0 +1,343 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import { img, photos, steps } from '../data/site.js';
+import { products, x } from '../data/products.js';
+import { articleBySlug, groups } from '../data/articles.js';
+
+const heroImages = [
+  { id: photos.heroField, alt: 'A dark-clad cabin standing in a pale field at the edge of a forest' },
+  { id: photos.heroDusk, alt: 'Two dark cabins joined by a timber deck at dusk' },
+  { id: photos.heroPines, alt: 'A dark gabled cabin among tall pines' },
+];
+
+// 2f. "What could you make room for?" Each line opens to a short description
+// and a link to the design that suits it. DRAFT copy and image choices:
+// the client will supply final descriptions and images.
+const spaces = [
+  {
+    label: 'A place for family to call their own',
+    product: products[1],
+    text: 'A self-contained space where parents, grandparents or grown-up kids can live close by, with a door of their own.',
+    id: photos.bedroom,
+  },
+  {
+    label: 'Room to grow your business',
+    product: products[2],
+    text: 'A dedicated studio for clients, stock or a team of one, steps from the house and separate from it.',
+    id: photos.deskWindows,
+  },
+  {
+    label: 'A poolside retreat',
+    product: products[0],
+    text: 'A shaded room by the water to change, rest and host on long summer afternoons.',
+    id: photos.darkLiving,
+  },
+  {
+    label: 'A quieter corner to work from home',
+    product: products[2],
+    text: 'A desk with a door that closes, a short walk from the kitchen and a world away from it.',
+    id: photos.deskPlant,
+  },
+  {
+    label: 'A short stay let',
+    product: products[1],
+    text: 'A self-contained stay for paying guests, fitted with a kitchenette and bathroom.',
+    id: photos.sofa,
+  },
+  {
+    label: 'A little extra room for guests',
+    product: products[0],
+    text: 'A comfortable room for visitors, so the spare bed is never the couch again.',
+    id: photos.windowSeat,
+  },
+];
+
+// 2k. FAQ: real answers, also published as FAQPage structured data for
+// answer engines. DRAFT: have Dan (and a planner) confirm before launch.
+const faqs = [
+  {
+    q: 'Do I need council approval for a tiny home in NSW?',
+    a: [
+      'Often not, but it depends on your council and on how the home will be used. Our homes are built to be moveable dwellings, which NSW regulates differently from a granny flat. In many cases one can be placed on a residential lot for use by your own household without a development application. The answer can change if the home will be rented out, permanently connected to services, or placed on land with heritage, flood or bushfire controls.',
+      'To find out for your property: search your council’s website for “moveable dwellings” or “tiny homes”, as many publish a fact sheet. Then call the council’s duty planner with your address, the size of the home and how you will use it. We can send you the product specifications to pass on. Get the answer in writing before you order.',
+    ],
+    href: '/resources/council-approval-nsw/',
+  },
+  {
+    q: 'Can I use a tiny home for short-stay letting?',
+    a: [
+      'Often, yes, but there are rules to follow before you list it. In NSW, short-term rental accommodation must be registered, and the home itself must be allowed to be used as accommodation on your land, which can need council approval even where living in it yourself does not.',
+      'Before you list: confirm the use with your council; register the property on the NSW Planning Portal’s short-term rental accommodation register; meet the NSW fire safety standard for short-term rentals; check the limits that apply to you (in Greater Sydney, stays where you are not on site are capped at 180 nights a year, and some councils set lower caps); and tell your insurer.',
+    ],
+    href: '/resources/short-stay-letting/',
+  },
+  {
+    q: 'Can I put a tiny home in my backyard?',
+    a: [
+      'Usually, yes. Two things decide it: your council’s rules, covered above, and whether the home can be delivered. Delivery needs a clear path or crane access to the spot, and a level, firm base for the home to sit on.',
+      'Send us your address and a few photos of the site and our team will check access before you order.',
+    ],
+    href: '/resources/tiny-home-in-backyard/',
+  },
+  {
+    q: 'What size do I need?',
+    a: [
+      'Start from how the space will be used. Six square metres (3 × 2 m) suits a studio office. Fifteen square metres (3 × 5 m) makes a guest room or a quiet retreat. Eighteen square metres (3 × 6 m) leaves room for a kitchenette and bathroom, for family or paying guests who stay longer.',
+    ],
+    href: '/resources/what-size-tiny-home/',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') },
+  })),
+};
+
+const chapters = [
+  {
+    title: 'A set design',
+    text: 'Every habitat is built to a fixed footprint and layout. The structure, the openings and the services are worked out once and then repeated, which is why we can tell you what you are getting before you order.',
+    id: photos.plain,
+    alt: 'A small cabin alone on a wide plain',
+  },
+  {
+    title: 'An insulated shell',
+    text: 'Walls and roof are insulated as part of the build, so the room is comfortable on a summer afternoon and a winter morning.',
+    id: photos.heroPines,
+    alt: 'A dark gabled cabin among tall pines',
+  },
+  {
+    title: 'A short list of finishes',
+    text: 'You choose the exterior and the lining from a short list. A short list keeps the build predictable and the price clear.',
+    id: photos.podTimber,
+    alt: 'A timber-clad pod with glazed double doors',
+  },
+  {
+    title: 'Finished before it arrives',
+    text: 'Linings, flooring, lighting and power are fitted in the workshop. What is left for your yard is placing the building and connecting it.',
+    id: photos.galley,
+    alt: 'A bright galley interior with timber benchtops',
+  },
+];
+
+const guides = ['council-approval-nsw', 'tiny-home-cost', 'short-stay-letting'].map((slug) => {
+  const a = articleBySlug(slug);
+  return { title: a.title, topic: groups.find((g) => g.id === a.group).title, href: `/resources/#${slug}` };
+});
+---
+
+<Base page="home" overDark loading>
+  <section class="hero" data-hero>
+    <div class="hero__media">
+      {
+        heroImages.map((h, i) => (
+          <img
+            class={i === 0 ? 'is-active' : undefined}
+            src={img(h.id, 2200)}
+            alt={i === 0 ? h.alt : ''}
+            crossorigin="anonymous"
+            fetchpriority={i === 0 ? 'high' : undefined}
+          />
+        ))
+      }
+    </div>
+    <div class="hero__scrim"></div>
+    <div class="hero__content on-dark">
+      <h1>A little more room for life.</h1>
+      <div class="hero__aside">
+        <p>Custom-designed portable spaces, tailored to the Australian lifestyle. Tiny homes, secondary dwellings, offices &amp; more.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="/range/">Explore the range</a>
+          <a class="link" href="/how-it-works/">See how it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement wrap">
+    <div class="grid">
+      <p class="statement__text" data-statement>
+        A space for Grandma. An office away from home. A private retreat by the pool. Whatever life calls for, Elite
+        Habitats creates thoughtfully designed secondary dwellings that adapt to your lifestyle and open up new
+        possibilities.
+      </p>
+      <div class="statement__note">
+        <p>With a range of customisable designs you can create a space that is unique to you.</p>
+        <a class="link" href="/range/">Explore the possibilities</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="range" data-range data-reveal-group aria-labelledby="range-title">
+    <div class="range__track">
+      <div class="range__intro">
+        <h2 id="range-title">The range</h2>
+        <p class="lead">Our designs serve as a canvas where you can start customising; mix and match between sizes, facilities and layouts to create the space that works for you.</p>
+        <a class="btn" href="/range/">See the full range</a>
+      </div>
+      {
+        products.map((p) => (
+          <a class="range__card" href={`/range/#${p.id}`}>
+            <Frame id={p.image} alt={p.alt} w={1200} ar="1 / 1" eager />
+            <div class="range__meta">
+              <h3 set:html={x(p.name)} />
+              <span>{p.area ? `${p.footprint}, ${p.area}` : 'Sized to suit'}</span>
+            </div>
+            <p class="muted">{p.line}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="spaces section wrap" aria-labelledby="spaces-title">
+    <div class="grid">
+      <div class="spaces__head">
+        <h2 id="spaces-title">What could you make room for?</h2>
+      </div>
+      <div class="spaces__list" data-spaces>
+        {
+          spaces.map((s, i) => (
+            <div class:list={['spaces__item', i === 0 && 'is-open']} data-space>
+              <h3 class="spaces__title">
+                <button
+                  class="spaces__toggle"
+                  type="button"
+                  id={`space-btn-${i}`}
+                  aria-expanded={i === 0 ? 'true' : 'false'}
+                  aria-controls={`space-${i}`}
+                >
+                  <span>{s.label}</span>
+                  <i aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="spaces__panel" id={`space-${i}`} role="region" aria-labelledby={`space-btn-${i}`} inert={i !== 0}>
+                <div>
+                  <p>{s.text}</p>
+                  <p class="spaces__suits">Suits the {s.product.short}</p>
+                  <a class="btn" href={`/range/#${s.product.id}`}>Learn more</a>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="spaces__view" aria-hidden="true">
+        <div class="frame" data-stack="spaces">
+          {spaces.map((s, i) => <img class={i === 0 ? 'is-active' : undefined} src={img(s.id, 1000)} alt="" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="made section wrap" aria-labelledby="made-title">
+    <div class="grid">
+      <div class="made__view">
+        <div class="frame">
+          <img
+            class="is-active"
+            src="/photos/tiny-home-3x6.jpg"
+            alt="A black cabin with a full glass wall on a timber deck in a garden at dusk"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="made__body">
+        <h2 id="made-title">Designed once, built the same way every time</h2>
+        {
+          chapters.map((c) => (
+            <div class="made__chapter" data-chapter>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="steps section wrap" aria-labelledby="steps-title">
+    <div class="grid">
+      <div class="steps__head">
+        <h2 id="steps-title">From choosing to handover in five steps</h2>
+      </div>
+      <div class="steps__wrap" data-steps>
+        <div class="steps__line" aria-hidden="true"><i></i><b></b></div>
+        <ol class="steps__list">
+          {
+            steps.map((s) => (
+              <li>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="steps__more"><a class="link" href="/how-it-works/">Read the process in detail</a></p>
+    </div>
+  </section>
+
+  <section class="band section wrap on-dark" aria-labelledby="band-title">
+    <div class="grid">
+      <h2 id="band-title">Where it goes, and what it is used for, decide the approvals it needs.</h2>
+      <div class="band__body">
+        <p>
+          A backyard studio, a guest house and a short-stay rental can each follow a different pathway, and councils
+          differ. We help you work out which one applies before you commit.
+        </p>
+        <a class="btn btn--light" href="/approvals/">Understand your approval pathway</a>
+        <p class="small" style="margin-top:1.5rem">General guidance only. It is not a planning or building determination.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq section wrap" aria-labelledby="faq-title">
+    <div class="grid">
+      <div class="index__head">
+        <h2 id="faq-title">FAQ</h2>
+        <p>Straight answers to the questions people ask before they buy.</p>
+        <p style="margin-top:1rem"><a class="link" href="/resources/">All questions and guides</a></p>
+      </div>
+      <div class="faq__list">
+        {
+          faqs.map((f) => (
+            <details class="faq__item">
+              <summary>
+                <h3>{f.q}</h3>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div class="faq__answer">
+                {f.a.map((p) => <p>{p}</p>)}
+                <a class="link" href={f.href}>Read the full guide</a>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <section class="close" data-close aria-labelledby="close-title">
+    <div class="close__text" style="color: var(--ink)">
+      <h2 id="close-title">Your space. Endless possibilities.</h2>
+      <p>Discover versatile designs that make more room for the things that matter.</p>
+      <a class="btn" href="/range/">Explore the range</a>
+    </div>
+    <div class="close__door on-dark">
+      <img src={img(photos.sofa, 2000)} alt="A pale sofa under a timber ceiling, looking out through tall glazing" loading="lazy" />
+      <div class="close__text" aria-hidden="true">
+        <p class="display" style="font-size: var(--fs-h1); margin: 0; max-width: none">Your space. Endless possibilities.</p>
+        <p>Discover versatile designs that make more room for the things that matter.</p>
+        <a class="btn btn--light" href="/range/" tabindex="-1">Explore the range</a>
+      </div>
+    </div>
+  </section>
+</Base>

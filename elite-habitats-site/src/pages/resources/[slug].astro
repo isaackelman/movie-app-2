@@ -1,0 +1,34 @@
+---
+// Standalone page per guide, kept so each guide can be found by search
+// engines. On the site itself, guides open as dropdowns on /resources/.
+import Base from '../../layouts/Base.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import { articles, groups } from '../../data/articles.js';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article: a } = Astro.props;
+const group = groups.find((g) => g.id === a.group);
+---
+
+<Base title={a.title} description={a.summary} page="resources">
+  <article>
+    <header class="page-head wrap">
+      <div class="grid">
+        <p class="article__crumb"><a class="link" href={`/resources/#${a.slug}`}>Guides</a> / {group.title}</p>
+        <h1>{a.title}</h1>
+        <p class="lead">{a.summary}</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="grid">
+        <div class="prose">
+          <ArticleBody article={a} />
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

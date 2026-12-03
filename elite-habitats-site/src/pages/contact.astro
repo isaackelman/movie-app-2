@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { products, intendedUses } from '../data/products.js';
+const states = ['NSW', 'ACT', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'NT'];
+---
+
+<Base
+  title="Contact"
+  description="Ask a question, request a quote or tell us about your site."
+  page="contact"
+>
+  <section class="page-head wrap">
+    <div class="grid">
+      <h1>Tell us what you have in mind</h1>
+      <p class="lead">Ask a question, request a quote or describe your site. A few details help us give you a useful answer.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="grid">
+      <div class="contact__form">
+        <form novalidate data-enquiry>
+          <div class="fields">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" data-key="name" autocomplete="name" required />
+              <p class="error">Enter your name so we know who to reply to.</p>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" data-key="email" type="email" autocomplete="email" required />
+              <p class="error">Enter an email address like name@example.com.</p>
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone, if you would like a call</label>
+              <input id="c-phone" data-key="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="c-state">State</label>
+              <select id="c-state" data-key="state">
+                {states.map((s) => <option>{s}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-postcode">Postcode</label>
+              <input id="c-postcode" data-key="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" />
+            </div>
+            <div class="field">
+              <label for="c-product">Which design</label>
+              <select id="c-product" data-key="product">
+                <option>Not sure yet</option>
+                {products.map((p) => <option>{p.short}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-use">What it is for</label>
+              <select id="c-use" data-key="intendedUse">
+                {intendedUses.map((u) => <option>{u}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-when">When you would like it</label>
+              <select id="c-when" data-key="timeframe">
+                <option>As soon as possible</option>
+                <option>In 3 to 6 months</option>
+                <option>In 6 to 12 months</option>
+                <option>Just researching</option>
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label for="c-message">Anything else we should know</label>
+              <textarea id="c-message" data-key="message"></textarea>
+            </div>
+          </div>
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="small" style="margin-top:1rem" data-enquiry-error hidden>That did not send. Check your connection and send it again.</p>
+        </form>
+
+        <div data-enquiry-done tabindex="-1" hidden>
+          <h3 style="font-size: var(--fs-h2)"></h3>
+          <p class="lead" style="margin-top:1.25rem"></p>
+        </div>
+      </div>
+
+      <aside class="contact__aside">
+        <h2 style="font-size: var(--fs-h3)">Already know which design?</h2>
+        <p>Each design has a configure button in its description. Sending a configuration tells us exactly what you want, so the first reply can include a price.</p>
+        <p><a class="link" href="/range/">Configure a design</a></p>
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleBody from '../components/ArticleBody.astro';
+import { articles, groups } from '../data/articles.js';
+---
+
+<Base
+  title="Resources"
+  description="Guides to buying a tiny home, council approval in NSW, short-stay letting and adding accommodation to rural land and holiday parks."
+  page="resources"
+>
+  <section class="page-head wrap">
+    <div class="grid">
+      <h1>Guides</h1>
+      <p class="lead">
+        Plain answers to the questions people ask before they buy, from what a tiny home costs to whether you need
+        council approval.
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    {
+      groups.map((g) => (
+        <div class="grid" style="margin-bottom: clamp(3.5rem, 9vh, 6rem)">
+          <div class="index__head">
+            <h2 style="font-size: var(--fs-h3)">{g.title}</h2>
+          </div>
+          <div class="index__list">
+            {articles
+              .filter((a) => a.group === g.id)
+              .map((a) => (
+                <div class="guide" id={a.slug} data-guide>
+                  <h3 class="guide__head">
+                    <button
+                      class="guide__toggle"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls={`${a.slug}-panel`}
+                      id={`${a.slug}-toggle`}
+                    >
+                      <span class="guide__title">{a.title}</span>
+                      <span class="guide__state">
+                        <span data-guide-state>Read</span>
+                        <i aria-hidden="true" />
+                      </span>
+                    </button>
+                  </h3>
+                  <div class="guide__panel" id={`${a.slug}-panel`} role="region" aria-labelledby={`${a.slug}-toggle`}>
+                    <div class="guide__inner">
+                      <div class="guide__pad prose">
+                        <p class="guide__summary">{a.summary}</p>
+                        <ArticleBody article={a} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="band section wrap on-dark">
+    <div class="grid">
+      <h2>Have a question the guides do not answer?</h2>
+      <div class="band__body">
+        <p>Ask us directly. Your question may well become the next guide.</p>
+        <a class="btn btn--light" href="/contact/">Send your question</a>
+      </div>
+    </div>
+  </section>
+</Base>

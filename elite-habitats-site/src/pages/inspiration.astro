@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import { photos } from '../data/site.js';
+
+const stories = [
+  {
+    title: 'The spare room you do not have',
+    text: 'Guests get their own door, their own quiet and a bed that is not the sofa. You get your living room back when they turn in.',
+    link: { href: '/range/#tiny-home-3x5', label: 'See the Tiny Home 3×5' },
+    id: photos.firepit,
+    alt: 'A dark-clad cabin with lit windows beside a fire pit',
+  },
+  {
+    title: 'A commute across the lawn',
+    text: 'Work stays at work when work is a separate building. A studio office gives you a desk, a view and a door to close at the end of the day.',
+    link: { href: '/range/#studio-office-3x2', label: 'See the Studio Office 3×2' },
+    id: photos.deskPlant,
+    alt: 'A timber desk and chair surrounded by plants',
+  },
+  {
+    title: 'Close to family, not on top of them',
+    text: 'A parent who needs to be nearby. An adult child saving for their own place. Eighteen square metres can hold a life without crowding yours.',
+    link: { href: '/range/#tiny-home-3x6', label: 'See the Tiny Home 3×6' },
+    id: photos.bedroom,
+    alt: 'A timber-lined bedroom with two beds and a desk',
+  },
+  {
+    title: 'A weekend place on land you already own',
+    text: 'On a rural block or behind a holiday house, a small building is somewhere to arrive on Friday night with nothing to set up.',
+    link: { href: '/range/#tiny-home-3x6', label: 'See the Tiny Home 3×6' },
+    id: photos.heroDusk,
+    alt: 'Two dark cabins joined by a timber deck at dusk',
+  },
+  {
+    title: 'A place to let',
+    text: 'A self-contained habitat can earn its keep as short-stay accommodation. Whether you can let it depends on your site and your council, so check the approvals first.',
+    link: { href: '/approvals/', label: 'Read about approvals' },
+    id: photos.darkLiving,
+    alt: 'A dark living room opening to a deck through sliding doors',
+  },
+  {
+    title: 'Sand stays outside',
+    text: 'Rinse off after the beach, the pool or the garden before anyone reaches the back door. An outdoor shower is the smallest building we make and one of the most used.',
+    link: { href: '/range/#outdoor-shower-pod', label: 'See the Outdoor Shower Pod' },
+    id: photos.showerWall,
+    alt: 'An outdoor shower running against a white wall and dark foliage',
+  },
+];
+---
+
+<Base
+  title="Inspiration"
+  description="Ways people use a small building: a guest room, a home office, room for family, a weekend place, a short-stay let, an outdoor shower."
+  page="inspiration"
+>
+  <section class="page-head wrap">
+    <div class="grid">
+      <h1>What a little more room is for</h1>
+      <p class="lead">
+        Most people start with a need, not a floor plan. Here are six, and the design that answers each.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {
+      stories.map((s, i) => (
+        <article class:list={['story', 'grid', i % 2 === 1 && 'story--flip']}>
+          <div class="story__media">
+            <Frame id={s.id} alt={s.alt} w={1600} ar="3 / 2" gl eager={i === 0} />
+          </div>
+          <div class="story__body">
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+            <a class="link" href={s.link.href}>
+              {s.link.label}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="band section wrap on-dark" style="margin-top: var(--section)">
+    <div class="grid">
+      <h2>Found the one that fits? Set it up the way you want it.</h2>
+      <div class="band__body">
+        <p>Each design has a configure button in its description. Choose your finishes and extras, then send it to us.</p>
+        <a class="btn btn--light" href="/range/">Explore the range</a>
+      </div>
+    </div>
+  </section>
+</Base>

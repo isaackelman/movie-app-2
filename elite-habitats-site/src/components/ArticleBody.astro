@@ -1,0 +1,67 @@
+---
+// The body of a guide: disclaimer, text, follow-on links and sources.
+// Rendered inside a `.prose` wrapper by the page that uses it.
+const { article: a } = Astro.props;
+---
+
+{
+  a.disclaimer && (
+    <p class="note">
+      {a.disclaimer === 'investment'
+        ? 'This is general information, not financial, tax or legal advice. Speak to a qualified adviser about your situation.'
+        : 'This is general information about NSW rules at the time of writing, not legal or planning advice. Rules change and councils apply them differently, so confirm the position for your property with your local council.'}
+    </p>
+  )
+}
+
+{
+  a.body.map((b) =>
+    b.h2 ? (
+      <h4 class="prose__h">{b.h2}</h4>
+    ) : b.ul ? (
+      <ul>
+        {b.ul.map((li) => (
+          <li>{li}</li>
+        ))}
+      </ul>
+    ) : (
+      <p>{b.p}</p>
+    )
+  )
+}
+
+{
+  a.links && (
+    <div class="article__links">
+      {a.links.map((l, i) =>
+        i === 0 ? (
+          <a class="btn" href={l.href}>
+            {l.label}
+          </a>
+        ) : (
+          <a class="link" href={l.href}>
+            {l.label}
+          </a>
+        )
+      )}
+    </div>
+  )
+}
+
+{
+  a.sources && (
+    <div class="article__sources">
+      <p class="article__sources-title">Sources</p>
+      <ul>
+        {a.sources.map((s) => (
+          <li>
+            <a class="link" href={s.url} rel="noopener" target="_blank">
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>Last reviewed November 2026.</p>
+    </div>
+  )
+}

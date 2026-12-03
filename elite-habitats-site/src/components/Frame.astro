@@ -1,0 +1,16 @@
+---
+import { img } from '../data/site.js';
+const { id, alt, w = 1400, gl = false, axis, ar, eager = false, class: cls } = Astro.props;
+---
+
+<div class:list={['frame', cls]} style={ar ? `--ar:${ar}` : undefined}>
+  <img
+    src={img(id, w)}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    crossorigin={gl ? 'anonymous' : undefined}
+    data-gl={gl ? '' : undefined}
+    data-axis={axis}
+  />
+</div>

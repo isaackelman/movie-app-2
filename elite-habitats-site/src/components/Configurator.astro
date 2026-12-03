@@ -1,0 +1,110 @@
+---
+import { intendedUses, x } from '../data/products.js';
+const { product: p } = Astro.props;
+const f = (key) => `${p.id}-${key}`;
+---
+
+<div class="config" id={`configure-${p.id}`} data-config={p.id} data-name={p.name}>
+  <div class="config__inner">
+    <div class="config__pad grid">
+      <div class="config__top">
+        <h3 style="font-size: var(--fs-h2)" set:html={`Configure the ${x(p.short)}`} />
+        <button class="config__close link" type="button" data-config-close>Close</button>
+      </div>
+
+      <form class="config__form" novalidate data-config-form>
+        {
+          p.options.map((group) => (
+            <fieldset class="config__group" data-group={group.id} data-label={group.label}>
+              <legend>{group.label}</legend>
+              <div class="choices">
+                {group.choices.map((c, i) => (
+                  <label class="choice">
+                    <input
+                      type={group.type === 'multi' ? 'checkbox' : 'radio'}
+                      name={f(group.id)}
+                      value={c.name}
+                      checked={group.type !== 'multi' && i === 0}
+                    />
+                    {group.type === 'swatch' ? (
+                      <span class="choice__swatch" style={`background:${c.swatch}`} />
+                    ) : (
+                      <span class="choice__mark" />
+                    )}
+                    <span>
+                      {c.name}
+                      {c.note && <small>{c.note}</small>}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+
+        <fieldset class="config__group">
+          <legend>Your site</legend>
+          <div class="fields">
+            <div class="field">
+              <label for={f('postcode')}>Delivery postcode</label>
+              <input id={f('postcode')} data-key="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" />
+            </div>
+            <div class="field">
+              <label for={f('use')}>What it is for</label>
+              <select id={f('use')} data-key="intendedUse">
+                {intendedUses.map((u) => <option>{u}</option>)}
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label for={f('access')}>Access to where it will sit</label>
+              <select id={f('access')} data-key="siteAccess">
+                <option>A truck can reach it easily</option>
+                <option>Narrow, steep or over a fence</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="config__group">
+          <legend>Your details</legend>
+          <div class="fields">
+            <div class="field">
+              <label for={f('name')}>Name</label>
+              <input id={f('name')} data-key="name" autocomplete="name" required />
+              <p class="error">Enter your name so we know who to reply to.</p>
+            </div>
+            <div class="field">
+              <label for={f('email')}>Email</label>
+              <input id={f('email')} data-key="email" type="email" autocomplete="email" required />
+              <p class="error">Enter an email address like name@example.com.</p>
+            </div>
+            <div class="field">
+              <label for={f('phone')}>Phone, if you would like a call</label>
+              <input id={f('phone')} data-key="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="config__submit">
+          <button class="btn" type="submit">Send this configuration</button>
+          <p class="small" data-config-error hidden>That did not send. Check your connection and send it again.</p>
+        </div>
+      </form>
+
+      <aside class="config__summary" aria-live="polite">
+        <h3 set:html={x(p.name)} />
+        <dl data-summary></dl>
+        <p>
+          {p.price ? `From $${p.price.toLocaleString('en-AU')}.` : 'Pricing on request.'} We reply with a fixed supply price
+          for this configuration. Delivery, site works and connections depend on your site and are quoted separately.
+        </p>
+      </aside>
+
+      <div class="config__done" data-config-done tabindex="-1" hidden>
+        <h3></h3>
+        <p class="lead"></p>
+      </div>
+    </div>
+  </div>
+</div>

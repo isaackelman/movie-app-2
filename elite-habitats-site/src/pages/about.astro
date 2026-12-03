@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import { photos } from '../data/site.js';
+---
+
+<Base
+  title="About"
+  description="Elite Habitats makes small buildings to set designs: tiny homes, studio offices and outdoor shower pods."
+  page="about"
+>
+  <section class="page-head wrap">
+    <div class="grid">
+      <h1>Small buildings, taken seriously</h1>
+      <p class="lead">
+        Elite Habitats makes tiny homes, studio offices and outdoor shower pods. We build to set designs, so what you
+        see is what arrives.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <Frame id={photos.whiteGable} alt="A white gabled building in open country" w={2000} ar="21 / 9" gl eager />
+  </section>
+
+  <section class="section wrap">
+    <div class="rows">
+      <div class="row">
+        <h2>How we design</h2>
+        <div>
+          <p>
+            We would rather make four buildings well than forty to order. Each design has a fixed footprint and a
+            layout we have thought through, with a short list of finishes and extras for you to choose from.
+          </p>
+          <p>That is what lets us show you the building, describe what comes with it and give you a clear price before anything is built.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h2>How we build</h2>
+        <div>
+          <p>
+            Our habitats are built in a workshop, not in your yard. Building the same designs under cover means the
+            same checks every time, and far less disruption at your place.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <h2>What you can expect from us</h2>
+        <div>
+          <ul>
+            <li>A supply price for the building, with site costs listed separately</li>
+            <li>Straight answers about approvals, including when the answer is to ask your council</li>
+            <li>One specification, agreed before the build starts</li>
+            <li>A handover with the documents for your building</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section wrap on-dark">
+    <div class="grid">
+      <h2>Tell us what you need the room for.</h2>
+      <div class="band__body">
+        <p>We will point you to the design that suits, or tell you if none of them does.</p>
+        <a class="btn btn--light" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>

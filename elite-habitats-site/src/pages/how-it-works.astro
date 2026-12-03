@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import { photos } from '../data/site.js';
+
+const stages = [
+  {
+    name: 'Choose',
+    you: 'Pick the design that fits the job and the space. The range page lists the footprint, floor area and what comes with each one.',
+    us: 'If you are unsure which suits your site, ask. We would rather answer a question now than change a design later.',
+  },
+  {
+    name: 'Configure',
+    you: 'Open the configurator in the design’s description. Choose the exterior, the lining and any extras, tell us your postcode and how you will use it, and send it.',
+    us: 'We receive the exact configuration you built, so nothing is retyped or guessed.',
+  },
+  {
+    name: 'Confirm',
+    you: 'Share a few details about your site: where the building will sit, how a truck reaches it, and what services are nearby.',
+    us: 'We work out the likely approval pathway with you, then fix the specification, the supply price and the costs that depend on your site.',
+  },
+  {
+    name: 'Manufacture',
+    you: 'Prepare the site as agreed. That might be footings, a level pad or clearing access.',
+    us: 'Your habitat is built and checked in the workshop to the specification you signed off.',
+  },
+  {
+    name: 'Deliver',
+    you: 'Be there on the day if you can. It is worth watching.',
+    us: 'The building arrives by truck and is positioned on your site. We hand it over with its documents and walk you through it.',
+  },
+];
+---
+
+<Base
+  title="How it works"
+  description="Five steps from choosing a design to handover: choose, configure, confirm, manufacture and deliver."
+  page="how-it-works"
+>
+  <section class="page-head wrap">
+    <div class="grid">
+      <h1>From choosing to handover in five steps</h1>
+      <p class="lead">
+        Buying a small building should be as clear as buying anything else you think hard about. This is the whole
+        process, and who does what at each step.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <Frame id={photos.heroPines} alt="A dark gabled cabin among tall pines" w={2000} ar="21 / 9" gl eager />
+  </section>
+
+  <section class="section wrap">
+    <ol class="rows">
+      {
+        stages.map((s, i) => (
+          <li class="row">
+            <h2>
+              {i + 1}. {s.name}
+            </h2>
+            <div>
+              <p>
+                <strong>You.</strong> {s.you}
+              </p>
+              <p>
+                <strong>Us.</strong> {s.us}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="grid" style="margin-bottom: clamp(2.5rem, 6vh, 4rem)">
+      <h2 style="grid-column: 1 / 9">What the price covers, and what it does not</h2>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <h3>The supply price</h3>
+        <div>
+          <p>The building itself, in the configuration you chose, finished in the workshop. This is the price we publish and the price we fix when you confirm.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Quoted for your site</h3>
+        <div>
+          <p>These depend on where the building is going, so we price them once we know your site and list each one separately.</p>
+          <ul>
+            <li>Delivery and, where needed, a crane</li>
+            <li>Footings or a prepared pad</li>
+            <li>Site works and access</li>
+            <li>Power, water and drainage connections</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Approvals</h3>
+        <div>
+          <p>Any council or certifier fees are yours to pay directly. We help you work out what applies before you commit.</p>
+          <p><a class="link" href="/approvals/">Understand your approval pathway</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section wrap on-dark">
+    <div class="grid">
+      <h2>Step one takes a few minutes.</h2>
+      <div class="band__body">
+        <p>See the four designs and configure the one that fits.</p>
+        <a class="btn btn--light" href="/range/">Explore the range</a>
+      </div>
+    </div>
+  </section>
+</Base>
