@@ -111,6 +111,15 @@ boot = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 (function(){
   var d = JSON.parse(document.getElementById('eh-site').textContent);
   var frame = document.getElementById('eh-frame');
+  // Turn each embedded photo into a blob URL once, so pages carry short links
+  // instead of megabytes of image text (much faster to open every page).
+  d.img = d.img.map(function (u) {
+    try {
+      var i = u.indexOf(','), bin = atob(u.slice(i + 1)), a = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k);
+      return URL.createObjectURL(new Blob([a], { type: u.slice(5, u.indexOf(';')) }));
+    } catch (e) { return u; }
+  });
   function build(route, anchor) {
     var html = d.pages[route] || d.pages['/'];
     html = html.split('@@CSS@@').join(d.css).split('@@MAP@@').join(d.map)

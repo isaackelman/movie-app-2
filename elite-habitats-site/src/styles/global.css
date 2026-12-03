@@ -688,13 +688,8 @@ figcaption,
 }
 
 html.intro .hero__media {
-  clip-path: url(#hero-mark);
-}
-
-.hero__mark {
-  position: absolute;
-  width: 0;
-  height: 0;
+  clip-path: polygon(0 0, 0 0, 0 0);
+  will-change: clip-path;
 }
 
 .hero__scrim {

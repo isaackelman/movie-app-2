@@ -163,7 +163,7 @@ async function initHero() {
       new Promise((r) => setTimeout(r, 1500)),
     ]);
   }
-  const mark = makeMark(media, $$('#hero-mark polygon', hero));
+  const mark = makeMark(media);
 
   await document.fonts.ready;
   const split = new SplitText(h1, { type: 'lines', mask: 'lines' });
@@ -176,11 +176,14 @@ async function initHero() {
   tl.to(mark, { rise: 1, duration: 1.5, ease: 'power3.out', onUpdate: mark.draw }, 0.15)
     .to(mark, { open: 1, duration: 2, ease: 'expo.inOut', onUpdate: mark.draw }, '-=0.45')
     .fromTo(imgs[0], { scale: 1.24 }, { scale: 1, duration: 3.6, ease: 'power2.inOut' }, 0.15)
-    .add(() => document.documentElement.classList.remove('intro'), 3.2);
+    .add(() => {
+      document.documentElement.classList.remove('intro');
+      media.style.clipPath = '';
+    }, 3.2);
   // Text is simply there the moment the logo has opened onto the photo.
-  tl.set(scrim, { autoAlpha: 1 }, 2.9)
-    .set(split.lines, { yPercent: 0 }, 2.9)
-    .set([aside, header], { autoAlpha: 1 }, 2.9)
+  tl.set(scrim, { autoAlpha: 1 }, 2.25)
+    .set(split.lines, { yPercent: 0 }, 2.25)
+    .set([aside, header], { autoAlpha: 1 }, 2.25)
     .add(() => {
       // Every 20 seconds the next photo slides in slowly from the side.
       const show = makeHeroSlide(imgs);
@@ -201,7 +204,7 @@ async function initHero() {
 
 /* The logo's five bars, as a clip on the hero photo. rise grows the bars,
    open widens them until they cover the frame. */
-function makeMark(media, polys) {
+function makeMark(media) {
   const bars = [
     [0.051, 0.545, 1],
     [0.23, 0.745, 1],
@@ -228,15 +231,19 @@ function makeMark(media, polys) {
       const ox = mix(0.5 - w0 / 2, 0, o);
       const oy = mix(0.48 - h0 / 2, 0, o);
       const hw = mix(0.051, 0.62, o);
+      // One CSS polygon: each bar is traced up and back down, and the bars
+      // are joined along their base line, which encloses no area.
+      const pt = (x, y) => `${((ox + x * sw) * 100).toFixed(2)}% ${((1 - (oy + y * sh)) * 100).toFixed(2)}%`;
+      const pts = [];
       bars.forEach(([c, h, dir], k) => {
         const rise = smooth(k * 0.1, k * 0.1 + 0.6, m.rise);
         const top = (x) => (h + Math.min(0.5, Math.max(-0.5, (x - c) / 0.102)) * 0.114 * dir) * rise + o * 2;
-        const pts = [c - hw, c + hw, c + hw, c + 0.051, c - 0.051, c - hw].map((x, i) => {
-          const y = i < 2 ? 0 : top(x);
-          return `${(ox + x * sw).toFixed(4)},${(1 - (oy + y * sh)).toFixed(4)}`;
-        });
-        polys[k].setAttribute('points', rise > 0 ? pts.join(' ') : '0,0 0,0 0,0');
+        const xs = [c - hw, c - 0.051, c + 0.051, c + hw];
+        pts.push(pt(xs[0], 0));
+        xs.forEach((x) => pts.push(pt(x, top(x))));
+        pts.push(pt(xs[3], 0));
       });
+      media.style.clipPath = `polygon(${pts.join(', ')})`;
     },
   };
   return m;
