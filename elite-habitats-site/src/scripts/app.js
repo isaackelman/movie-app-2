@@ -303,13 +303,14 @@ function initFrames() {
 
     gsap.fromTo(
       frame,
-      { clipPath: DOOR_SHUT },
-      { clipPath: DOOR_OPEN, duration: 2.8, ease: 'power2.inOut', delay, scrollTrigger: { trigger, start, once: true } }
+      // Starts half open, moves quickly, then eases gently to a stop.
+      { clipPath: 'inset(0% 50% 0% 0%)' },
+      { clipPath: DOOR_OPEN, duration: 2.6, ease: 'expo.out', delay, scrollTrigger: { trigger, start, once: true } }
     );
     gsap.fromTo(
       img,
       { scale: 1.1 },
-      { scale: 1.05, duration: 3.2, ease: 'power2.out', delay, scrollTrigger: { trigger, start, once: true } }
+      { scale: 1.05, duration: 3, ease: 'expo.out', delay, scrollTrigger: { trigger, start, once: true } }
     );
     if (!group) {
       gsap.fromTo(
