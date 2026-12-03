@@ -160,7 +160,7 @@ async function initHero() {
   if (!imgs[0].complete) {
     await Promise.race([
       new Promise((r) => imgs[0].addEventListener('load', r, { once: true })),
-      new Promise((r) => setTimeout(r, 3000)),
+      new Promise((r) => setTimeout(r, 1500)),
     ]);
   }
   const mark = makeMark(media, $$('#hero-mark polygon', hero));
@@ -177,10 +177,10 @@ async function initHero() {
     .to(mark, { open: 1, duration: 2, ease: 'expo.inOut', onUpdate: mark.draw }, '-=0.45')
     .fromTo(imgs[0], { scale: 1.24 }, { scale: 1, duration: 3.6, ease: 'power2.inOut' }, 0.15)
     .add(() => document.documentElement.classList.remove('intro'), 3.2);
-  // Text arrives as the logo finishes opening (the photo opens fully at 3.2 s).
-  tl.to(scrim, { autoAlpha: 1, duration: 0.9, ease: 'power2.out' }, 2.5)
-    .to(split.lines, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 2.6)
-    .to([aside, header], { autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 2.9)
+  // Text is simply there the moment the logo has opened onto the photo.
+  tl.set(scrim, { autoAlpha: 1 }, 2.9)
+    .set(split.lines, { yPercent: 0 }, 2.9)
+    .set([aside, header], { autoAlpha: 1 }, 2.9)
     .add(() => {
       // Every 20 seconds the next photo slides in slowly from the side.
       const show = makeHeroSlide(imgs);
